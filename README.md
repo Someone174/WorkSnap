@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WorkSnap
 
-## Getting Started
+Paste your time log, get a polished client work report in seconds.
 
-First, run the development server:
+WorkSnap is a free, browser-based tool for freelancers who track time in spreadsheets, Toggl CSV exports, or plain text. Paste your raw entries, fill in a few fields, and instantly get a clean, grouped, client-ready work summary — with total hours and total cost.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## What it does
+
+- Parses raw time log text in any common format: CSV, tab-separated, `HH:MM`, decimal hours, various date styles
+- Groups entries by task name
+- Calculates total hours and optional total cost (if you provide your hourly rate)
+- Outputs a formatted report in three formats: visual preview, plain text (for email), and HTML (for styled email)
+- One-click copy to clipboard for either format
+- No account required, no data sent to any server — runs entirely in your browser
+
+## Supported time log formats
+
+Each row must contain a date, a task description, and hours. Separator can be comma or tab.
+
+```
+2026-04-01, Client kickoff call, 1:30
+2026-04-03, Wireframes, 3.5h
+04/07/2026	Responsive layout	4
+April 10 2026, Final review, 1:15
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Supported date styles: `YYYY-MM-DD`, `MM/DD/YYYY`, `Month D YYYY`, `DD-MM-YYYY`
+Supported hour styles: `1:30` (HH:MM), `1.5`, `1.5h`, `1h 30m` (decimal or colon notation)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Header rows (lines starting with "Date", "Task", "Hours", etc.) are automatically skipped.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Running locally
 
-## Learn More
+No environment variables are required.
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm install
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploying to Vercel
 
-## Deploy on Vercel
+1. Push this folder to a GitHub repository
+2. Import the repo in [Vercel](https://vercel.com)
+3. Deploy — no environment variables needed
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Environment variables
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+None required. WorkSnap has no backend, no database, and no external API calls.
+
+## Tech stack
+
+- Next.js 14 (App Router)
+- TypeScript
+- Tailwind CSS
+- Deployed on Vercel free tier
